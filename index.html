@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sithandwa's Restaurant - Culinary Excellence</title>
+    <style>
+        /* Base Styles & Color Variables */
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent1: #FFE66D;
+            --accent2: #FF8A5B;
+            --accent3: #9CEC5B;
+            --dark: #2D3047;
+            --light: #F7F7F7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        /* Header & Navigation */
+        header {
+            background: red;
+            padding: 1.5rem;
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+        }
+        
+        .nav-links a:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%232D3047"/><path d="M0 0L100 100" stroke="%234ECDC4" stroke-width="2"/><path d="M100 0L0 100" stroke="%234ECDC4" stroke-width="2"/></svg>');
+            background-size: cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeIn 1.5s ease;
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 800px;
+            margin-bottom: 2rem;
+            animation: fadeIn 2s ease;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--accent1);
+            color: var(--dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            animation: fadeIn 2.5s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            background: var(--accent3);
+        }
+        
+        /* Sections Common Styles */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            display: inline-block;
+            padding-bottom: 0.5rem;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+        
+        /* About Section */
+        .about {
+            background: linear-gradient(135deg, var(--secondary) 0%, #88d5d0 100%);
+            border-radius: 20px;
+            margin: 4rem auto;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+        }
+        
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            height: 400px;
+           background-image: url('img/sintha2.jpg');
+           background-size: cover;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        /* Vision & Mission */
+        .vision-mission {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+        
+        .vision, .mission {
+            flex: 1;
+            min-width: 300px;
+            padding: 2rem;
+            border-radius: 20px;
+            color: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+        
+        .vision {
+            background: linear-gradient(135deg, var(--primary) 0%, #ff9b9b 100%);
+        }
+        
+        .mission {
+            background: linear-gradient(135deg, var(--accent2) 0%, #ffa981 100%);
+        }
+        
+        /* Core Values */
+        .values {
+            background: linear-gradient(135deg, var(--accent3) 0%, #b6f09c 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem auto;
+            color: var(--dark);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .value-card {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .value-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+        
+        /* Goals & Objectives */
+        .goals {
+            background: linear-gradient(135deg, var(--dark) 0%, #3d4160 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem auto;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .goals-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        
+        .goals-list, .objectives-list {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .goals-list ul, .objectives-list ul {
+            list-style: none;
+            margin-top: 1rem;
+        }
+        
+        .goals-list li, .objectives-list li {
+            margin-bottom: 1rem;
+            padding-left: 2rem;
+            position: relative;
+        }
+        
+        .goals-list li::before, .objectives-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent1);
+            font-weight: bold;
+        }
+        
+        /* Products & Services */
+        .products {
+            margin: 4rem auto;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+        
+        .product-img {
+            height: 200px;
+            background: linear-gradient(45deg, var(--secondary), var(--primary));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .product-info {
+            padding: 1.5rem;
+        }
+        
+        .product-info h3 {
+            color: red;
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Picture Frames */
+        .picture-frame-one {
+            border: 8px solid red;
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            max-width: 400px;
+            background-image: url('img/R.png');
+            background-size: cover;
+        }
+          .picture-frame {
+            border: 8px solid red;
+            border-radius: 10px;
+            padding: 15px;
+            background: white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            margin: 2rem auto;
+            max-width: 400px;
+            background-image: url('img/sintha1.jpg');
+            background-size: cover;
+        }
+        
+        .picture-placeholder {
+            height: 300px;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-weight: bold;
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--dark) 0%, #1c1f36 100%);
+            color: white;
+            padding: 3rem 2rem;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 2rem;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            justify-content: center;
+        }
+        
+        .social-links a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-align: center;
+            line-height: 40px;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header & Navigation -->
+    <header>
+        <nav>
+            <div class="logo">Sithandwa's</div>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#vision">Vision & Mission</a></li>
+                <li><a href="#values">Core Values</a></li>
+                <li><a href="#goals">Goals</a></li>
+                <li><a href="#products">Products</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Welcome to Sithandwa's Restaurant</h1>
+        <p>Experience culinary excellence with a fusion of traditional flavors and innovative cuisine</p>
+        <a href="#products" class="btn">Explore Our Menu</a>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="section-title">
+            <h2>About Sithandwa's</h2>
+        </div>
+        <div class="about-content">
+            <div class="about-text">
+                <p>Sithandwa's Restaurant was established in 2010 with a passion for creating memorable dining experiences. Our chefs combine traditional cooking techniques with modern innovation to deliver exceptional dishes that delight all senses.</p>
+                <p>We source our ingredients from local farmers and producers, ensuring the freshest and most sustainable options for our discerning guests.</p>
+                <p>At Sithandwa's, we believe that dining is not just about food—it's about creating moments of joy, connection, and celebration.</p>
+            </div>
+            <div class="about-image">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Picture Frame Section -->
+    <div class="picture-frame-one">
+        <div class="picture-placeholder">
+            
+        </div>
+    </div>
+
+    <!-- Vision & Mission Section -->
+    <section id="vision" class="vision-mission">
+        <div class="vision">
+            <h2>Our Vision</h2>
+            <p>To be the most beloved restaurant in the region, known for exceptional culinary experiences that bring people together and create lasting memories.</p>
+        </div>
+        <div class="mission">
+            <h2>Our Mission</h2>
+            <p>To delight our guests with innovative cuisine crafted from the finest ingredients, served with genuine hospitality in a warm and inviting atmosphere.</p>
+        </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section id="values" class="values">
+        <div class="section-title">
+            <h2>Our Core Values</h2>
+        </div>
+        <div class="values-grid">
+            <div class="value-card">
+                <h3>Excellence</h3>
+                <p>We strive for perfection in every dish we create and every service we provide.</p>
+            </div>
+            <div class="value-card">
+                <h3>Innovation</h3>
+                <p>We continuously explore new flavors and techniques to surprise and delight our guests.</p>
+            </div>
+            <div class="value-card">
+                <h3>Sustainability</h3>
+                <p>We are committed to environmentally responsible practices and supporting local producers.</p>
+            </div>
+            <div class="value-card">
+                <h3>Hospitality</h3>
+                <p>We treat every guest as family and create warm, welcoming experiences.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Goals & Objectives Section -->
+    <section id="goals" class="goals">
+        <div class="section-title">
+            <h2>Goals & Objectives</h2>
+        </div>
+        <div class="goals-content">
+            <div class="goals-list">
+                <h3>Our Goals</h3>
+                <ul>
+                    <li>Expand to three new locations within the next five years</li>
+                    <li>Source 100% of ingredients from local sustainable farms by 2025</li>
+                    <li>Maintain a customer satisfaction rating of over 95%</li>
+                    <li>Reduce environmental footprint by 30% in the next three years</li>
+                </ul>
+            </div>
+            <div class="objectives-list">
+                <h3>Our Objectives</h3>
+                <ul>
+                    <li>Introduce a new seasonal menu every quarter</li>
+                    <li>Provide staff training monthly to ensure service excellence</li>
+                    <li>Implement a comprehensive recycling and composting program</li>
+                    <li>Develop partnerships with at least five new local suppliers</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products & Services Section -->
+    <section id="products" class="products">
+        <div class="section-title">
+            <h2>Our Products & Services</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-img"><img src="img/sig.webp"> </div>
+                <div class="product-info">
+                    <h3>Signature Dishes</h3>
+                    <p>Our chef's specially crafted dishes that combine unexpected flavors for a unique dining experience.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"><img src="img/sig.jpeg"></div>
+                <div class="product-info">
+                    <h3>Seasonal Menu</h3>
+                    <p>Fresh ingredients at their peak, transformed into delightful dishes that celebrate each season.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"> <img src="img/private.webp"> </div>
+                <div class="product-info">
+                    <h3>Private Dining</h3>
+                    <p>Exclusive dining experiences for special events, celebrations, and business gatherings.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"> <img src="img/cooking.jpg"></div>
+                <div class="product-info">
+                    <h3>Cooking Classes</h3>
+                    <p>Learn the secrets behind our most popular dishes in hands-on sessions with our chefs.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"> <img src="img/picframe.jpg"> </div>
+                <div class="product-info">
+                    <h3>Catering Services</h3>
+                    <p>Bring the Sithandwa's experience to your location with our professional catering services.</p>
+                </div>
+            </div>
+            <div class="product-card">
+                <div class="product-img"> <img src="img/wine-pairing.jpg"> </div>
+                <div class="product-info">
+                    <h3>Wine Pairing</h3>
+                    <p>Expertly selected wines to complement your meal and enhance your dining experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Additional Picture Frame -->
+    <div class="picture-frame">
+        <div class="picture-placeholder">
+            
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Contact Us</h3>
+                <ul class="contact-info">
+                    <li>105 Chisipiti, Harare</li>
+                    <li>Phone: (263) 788513465</li>
+                    <li>Email: sinthandwantini@gmail.com</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Hours</h3>
+                <ul class="contact-info">
+                    <li>Monday - Thursday: 11am - 10pm</li>
+                    <li>Friday - Saturday: 11am - 11pm</li>
+                    <li>Sunday: 10am - 9pm</li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Follow Us</h3>
+                <div class="social-links">
+                    <a href="#">FB</a>
+                    <a href="#">IG</a>
+                    <a href="#">TW</a>
+                    <a href="#">YT</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2025 Sithandwa's Restaurant. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
